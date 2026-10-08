@@ -1,8 +1,9 @@
+
 import os
 import mysql.connector
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 def get_db_connection():
     connection = mysql.connector.connect(
