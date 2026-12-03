@@ -2,11 +2,13 @@
    GLOBAL APP
 ========================================================= */
 
+
 * {
   box-sizing: border-box;
 }
 
 html {
+  font-size: 18px; /* increase base font size for whole app */
   scroll-behavior: smooth;
 }
 
@@ -16,6 +18,11 @@ body {
 }
 
 .career-app {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-bg-main);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
   width: 100%;
   min-height: 100vh;
   background: #f8fafc;
@@ -28,9 +35,10 @@ body {
    NAVBAR
 ========================================================= */
 
+
 .custom-navbar {
   width: 100%;
-  background: rgba(15, 23, 42, 0.94);
+  background: var(--slate-900) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 16px 0;
@@ -38,10 +46,17 @@ body {
 }
 
 .navbar-brand {
-  font-size: 1.35rem;
+  font-size: 1.6rem; /* larger for readability */
   letter-spacing: 0.3px;
   color: #ffffff !important;
 }
+
+/* Ensure navigation links are visible on dark background */
+.custom-navbar .nav-link,
+.custom-navbar .nav-link.active {
+  color: #fff !important;
+}
+
 
 .brand-icon {
   margin-right: 8px;
@@ -61,6 +76,7 @@ body {
 /* =========================================================
    HERO SECTION
 ========================================================= */
+
 
 .hero-section {
   width: 100%;
@@ -166,6 +182,7 @@ body {
    HERO CAREER CARD
 ========================================================= */
 
+
 .career-card {
   padding: 35px;
   border-radius: 28px;
@@ -232,6 +249,7 @@ body {
    PATHWAYS SECTION
 ========================================================= */
 
+
 .pathways-section {
   width: 100%;
   padding: 100px 0;
@@ -263,6 +281,7 @@ body {
 /* =========================================================
    PATHWAY CARDS
 ========================================================= */
+
 
 .pathway-card {
   height: 100%;
@@ -351,6 +370,7 @@ body {
    FEATURES SECTION
 ========================================================= */
 
+
 .features-section {
   width: 100%;
   padding: 100px 0;
@@ -392,6 +412,7 @@ body {
    FOOTER
 ========================================================= */
 
+
 .footer {
   width: 100%;
   padding: 50px 0;
@@ -413,9 +434,10 @@ body {
    LOGIN PAGE
 ========================================================= */
 
+
 .login-page {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 68px);
   display: flex;
   background: #f8fafc;
 }
@@ -425,10 +447,14 @@ body {
    LOGIN LEFT
 ========================================================= */
 
+
 .login-left {
-  width: 52%;
-  min-height: 100vh;
-  padding: 45px 7%;
+  width: 50%;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 6vw, 5rem);
   color: white;
   background:
     radial-gradient(
@@ -461,7 +487,8 @@ body {
 
 .login-content {
   max-width: 550px;
-  margin-top: 22vh;
+  margin-top: 60px;
+  margin-bottom: 40px;
 }
 
 .login-badge {
@@ -495,7 +522,30 @@ body {
 .login-benefits {
   margin-top: 35px;
   color: #e2e8f0;
-  line-height: 2.4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.login-benefits-icon {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #38bdf8;
 }
 
 
@@ -503,24 +553,26 @@ body {
    LOGIN RIGHT
 ========================================================= */
 
+
 .login-right {
-  width: 48%;
-  min-height: 100vh;
+  width: 50%;
+  min-height: calc(100vh - 68px);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px;
+  padding: clamp(1.5rem, 3vw, 3rem);
   background: #f8fafc;
 }
 
 .login-box {
   width: 100%;
-  max-width: 460px;
-  padding: 45px;
+  max-width: 500px;
+  padding: 40px;
   background: #ffffff;
-  border-radius: 25px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
   box-shadow:
-    0 25px 70px rgba(15, 23, 42, 0.1);
+    0 20px 40px rgba(15, 23, 42, 0.08);
 }
 
 .login-icon {
@@ -548,6 +600,7 @@ body {
 /* =========================================================
    LOGIN FORM
 ========================================================= */
+
 
 .login-box .form-label {
   color: #334155;
@@ -587,6 +640,7 @@ body {
    LOGIN BUTTON
 ========================================================= */
 
+
 .login-button {
   margin-top: 10px;
   border: none;
@@ -614,6 +668,7 @@ body {
    LOGIN DIVIDER
 ========================================================= */
 
+
 .login-divider {
   display: flex;
   align-items: center;
@@ -638,6 +693,7 @@ body {
 /* =========================================================
    REGISTER + BACK HOME
 ========================================================= */
+
 
 .register-link {
   padding: 0;
@@ -666,6 +722,7 @@ body {
    TABLET
 ========================================================= */
 
+
 @media (max-width: 1100px) {
 
   .hero-title {
@@ -689,6 +746,7 @@ body {
 /* =========================================================
    MOBILE / SMALL SCREEN
 ========================================================= */
+
 
 @media (max-width: 900px) {
 
@@ -786,6 +844,7 @@ body {
 /* =========================================================
    VERY SMALL SCREENS
 ========================================================= */
+
 
 @media (max-width: 480px) {
 
@@ -920,9 +979,11 @@ body {
 }
 
 .assessment-container {
-  max-width: 900px;
-  padding-top: 60px;
-  padding-bottom: 80px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 60px;
 }
 
 .assessment-intro {
@@ -1082,9 +1143,11 @@ body {
 }
 
 .recommendations-container {
-  max-width: 1050px;
-  padding-top: 60px;
-  padding-bottom: 80px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 60px;
 }
 
 .recommendations-intro {
@@ -1434,9 +1497,11 @@ body {
 }
 
 .skill-gap-container {
-  max-width: 1000px;
-  padding-top: 60px;
-  padding-bottom: 80px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 60px;
 }
 
 .skill-gap-intro {
@@ -1757,9 +1822,11 @@ body {
 }
 
 .roadmap-container {
-  max-width: 1000px;
-  padding-top: 60px;
-  padding-bottom: 80px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 60px;
 }
 
 .roadmap-intro {
@@ -2134,5 +2201,688 @@ body {
     width: 45px;
     height: 45px;
     min-width: 45px;
+  }
+}
+
+/* ===================================================
+   SKILL ASSESSMENT PAGE & VERTICAL ICONS SYSTEM
+   =================================================== */
+
+.assessment-header-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
+  border-radius: 20px;
+  color: #fff;
+}
+
+.assessment-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assessment-section-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.assessment-section-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.assessment-section-item.active {
+  background: #eef2ff;
+  border-color: #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+}
+
+.assessment-section-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.assessment-section-item.active .assessment-section-icon {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.assessment-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.assessment-nav-btn {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.assessment-nav-btn:hover {
+  border-color: #6366f1;
+  color: #4f46e5;
+  background: #f5f3ff;
+  transform: translateY(-1px);
+}
+
+.assessment-nav-btn.current {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+  transform: scale(1.05);
+}
+
+.assessment-nav-btn.answered {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #059669;
+}
+
+/* Skipped / unanswered question (visited but no answer selected) */
+.assessment-nav-btn.skipped {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #dc2626;
+  box-shadow: inset 0 0 0 1px #ef4444;
+}
+
+.assessment-nav-btn.skipped:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+.assessment-nav-btn.current.skipped {
+  background: #4f46e5;
+  border-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.45);
+}
+
+.assessment-nav-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.assessment-legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.assessment-legend-dot.answered { background: #ecfdf5; border-color: #10b981; }
+.assessment-legend-dot.skipped { background: #fef2f2; border-color: #ef4444; }
+.assessment-legend-dot.current { background: #4f46e5; border-color: #4f46e5; }
+.assessment-legend-dot.unvisited { background: #f1f5f9; border-color: #cbd5e1; }
+
+.assessment-skipped-banner {
+  border: 1.5px solid #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 12px;
+}
+
+.assessment-option-card {
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.assessment-option-card:hover {
+  border-color: #6366f1;
+  background: #fafafa;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.assessment-option-card.selected {
+  border-color: #4f46e5;
+  background: #f5f3ff;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.14);
+}
+
+.assessment-option-badge {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.assessment-option-card.selected .assessment-option-badge {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+/* Vertical Icon Stack System */
+.vertical-icon-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vertical-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+  color: #1e293b;
+  transition: all 0.15s ease;
+}
+
+.vertical-icon-row:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.vertical-icon-box {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  background: #f1f5f9;
+}
+
+/* =========================================================
+   GLOBAL TEXT SIZING – ENHANCED READABILITY
+ ========================================================= */
+
+/* Increase root font size for better scaling */
+html {
+  font-size: 18px; /* increase base font size for whole app */
+}
+
+body {
+  font-size: 1rem; /* inherits 18px */
+  line-height: 1.6;
+}
+
+/* Heading hierarchy scaling */
+h1, .hero-title {
+  font-size: 2.5rem; /* ~45px */
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 2rem; /* ~36px */
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.75rem; /* ~31.5px */
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1.5rem; /* ~27px */
+  font-weight: 600;
+}
+
+p, .hero-description, .card-icon, .navbar-brand, .btn, .nav-link, .sidebar a {
+  font-size: 1.125rem; /* ~20px for better readability */
+}
+/* ==== Design Tokens ================================================= */
+:root {
+  /* Palette ---------------------------------------------------------- */
+  --color-primary:   #2563eb;   /* professional blue */
+  --color-secondary: #7c3aed;   /* subtle purple */
+  --color-sidebar-bg:#0f172a;   /* dark navy */
+  --color-bg:        #f8fafc;   /* light off‑white */
+  --color-card-bg:   #ffffff;
+  --color-text:      #172033;   /* charcoal */
+  --color-success:   #28a745;
+  --color-warning:   #ffc107;
+  --color-error:     #dc3545;
+
+  /* Typography ------------------------------------------------------- */
+  --font-base: 18px;           /* root size → rem = 1 = 18 px */
+  --font-title: 2.2rem;        /* ~38 px (28‑32 px range) */
+  --font-section: 1.35rem;     /* ~24 px (21‑24 px) */
+  --font-body: 0.9rem;         /* ~16 px */
+  --font-nav: 0.95rem;         /* ~17 px */
+  --font-label: 0.85rem;       /* ~15 px */
+  --font-btn: 0.9rem;          /* ~16 px */
+
+  /* Spacing ---------------------------------------------------------- */
+  --spacing-xs: .25rem;   /* 4 px */
+  --spacing-sm: .5rem;    /* 8 px */
+  --spacing-md: 1rem;     /* 16 px */
+  --spacing-lg: 1.5rem;   /* 24 px */
+  --spacing-xl: 2rem;     /* 32 px */
+
+  /* Border radius ---------------------------------------------------- */
+  --radius-sm: .3rem;   /* 4.8 px */
+  --radius-md: .5rem;   /* 8 px */
+  --radius-lg: .75rem;  /* 12 px */
+
+  /* Shadows ---------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.12);
+}
+/* =========================================================
+   SIDEBAR & LAYOUT STYLES
+   ========================================================= */
+
+
+.dashboard-sidebar {
+  width: 380px !important;
+  min-width: 380px !important;
+  max-width: 380px !important;
+  flex: 0 0 380px !important;
+  flex-shrink: 0 !important;
+  background: var(--color-sidebar-bg);
+  color: #fff;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1020;
+}
+
+.dashboard-sidebar.open {
+  transform: translateX(0);
+}
+
+/* Desktop – keep sidebar visible */
+@media (min-width: 992px) {
+  .dashboard-sidebar {
+    transform: none;
+    position: fixed;
+  }
+  .dashboard-main-area {
+    margin-left: 380px !important; /* space for fixed sidebar */
+    width: calc(100% - 380px) !important;
+  }
+  .dashboard-sidebar-backdrop { display: none; }
+}
+
+/* Brand */
+.sidebar-brand-wrapper .brand-title { font-size: 1.2rem; }
+.sidebar-brand-wrapper .brand-subtitle { font-size: 0.85rem; }
+
+/* User avatar */
+.user-avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+/* Navigation */
+.sidebar-nav-link {
+  font-size: var(--font-nav);
+  color: #fff;
+  text-decoration: none;
+}
+.sidebar-nav-link:hover {
+  background: rgba(255,255,255,0.07);
+}
+.sidebar-nav-link.active {
+  background: var(--color-primary);
+  font-weight: 600;
+}
+.active-indicator {
+  width: 4px;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* Footer logout button */
+.sidebar-logout-btn {
+  font-size: var(--font-btn);
+}
+
+/* Mobile topbar */
+.dashboard-mobile-topbar {
+  width: 100%;
+  background: var(--color-sidebar-bg);
+  color: #fff;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Adjust main content padding */
+.dashboard-content-body {
+  background: var(--color-bg);
+}
+
+
+/* =========================================================
+   APP SHELL – Full-width two-column layout (sidebar + main)
+   Used by both DashboardLayout (student) and AdminLayout (admin)
+   ========================================================= */
+
+.dashboard-app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg, #f8fafc);
+}
+
+/* On desktop, sidebar is fixed width; main fills rest */
+@media (min-width: 992px) {
+  .dashboard-app-shell .dashboard-main-area {
+    flex: 1;
+    min-width: 0;
+    margin-left: 380px !important;
+    width: calc(100% - 380px) !important;
+  }
+}
+
+/* =========================================================
+   UNIFIED STUDENT COLOUR VISIBILITY & VISUAL SYSTEM
+   Guarantees high-contrast readable typography across all
+   light cards, dark banners, forms, buttons, and badges.
+   ========================================================= */
+
+.dashboard-content-body,
+.career-app {
+  color: #1e293b;
+}
+
+/* Ensure headings & descriptions on light cards have crisp contrast */
+.card.bg-white,
+.card.bg-light {
+  color: #1e293b;
+}
+
+.card.bg-white .text-dark,
+.card.bg-light .text-dark {
+  color: #0f172a !important;
+}
+
+.card.bg-white .text-muted,
+.card.bg-light .text-muted {
+  color: #475569 !important;
+}
+
+/* Ensure dark banners & dark cards never leak unreadable black text */
+.bg-dark,
+.custom-navbar,
+.dashboard-sidebar,
+.assessment-header-card {
+  color: #f8fafc;
+}
+
+.bg-dark .text-dark,
+.custom-navbar .text-dark,
+.dashboard-sidebar .text-dark {
+  color: #f8fafc !important;
+}
+
+.bg-dark .text-muted,
+.bg-dark .text-secondary {
+  color: #cbd5e1 !important;
+}
+
+/* Form controls & dropdowns: always crisp dark text on clean white input */
+.form-control,
+.form-select {
+  color: #0f172a !important;
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+.form-control::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  color: #0f172a !important;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+  cursor: not-allowed;
+}
+
+/* Accessible button hover & outline states */
+.btn-outline-secondary {
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #334155;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+.btn-outline-warning {
+  color: #92400e !important;
+  border-color: #f59e0b;
+}
+
+.btn-outline-warning:hover {
+  background-color: #f59e0b;
+  color: #0f172a !important;
+}
+
+.btn-light {
+  color: #1e293b;
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.btn-light:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Badges contrast */
+.badge.bg-light {
+  color: #334155 !important;
+  background-color: #f1f5f9 !important;
+}
+
+/* Career Pathway Visual Cards & Images */
+.career-img-cover {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.career-visual-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.career-visual-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.14) !important;
+}
+
+.career-visual-card:hover .career-img-cover {
+  transform: scale(1.04);
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Career Roadmap Vertical Timeline */
+.roadmap-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  bottom: 24px;
+  width: 3px;
+  background: linear-gradient(180deg, #2563eb 0%, #7c3aed 40%, #0ea5e9 70%, #10b981 100%);
+  border-radius: 999px;
+  opacity: 0.35;
+}
+
+.roadmap-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.roadmap-timeline-node {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-left: -24px;
+  z-index: 2;
+  border: 3px solid #f8fafc;
+}
+
+/* Career Pathway Selection Tabs (Skill Gap Analysis) */
+.pathway-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.pathway-tab-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.pathway-tab-card:hover {
+  border-color: #6366f1;
+  background-color: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.12);
+}
+
+.pathway-tab-card.active {
+  border-color: #4f46e5;
+  background: linear-gradient(135deg, #eef2ff 0%, #eff6ff 100%);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.22);
+}
+
+.pathway-tab-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background-color: #f1f5f9;
+}
+
+.pathway-tab-card.active .pathway-tab-icon {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+.pathway-tab-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pathway-tab-cat {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .roadmap-timeline {
+    padding-left: 0;
+  }
+  .roadmap-timeline::before,
+  .roadmap-timeline-node {
+    display: none;
   }
 }

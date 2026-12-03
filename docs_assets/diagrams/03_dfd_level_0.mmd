@@ -1,0 +1,13 @@
+flowchart TB
+    Student["External Entity:\nStudent"]
+    Admin["External Entity:\nAdministrator"]
+    P0(("0.0\nIntelligent Career\nGuidance System"))
+    DB[("D1: MySQL\ncareer_guidance")]
+    Model[("D2: Trained ML\nModel (.joblib)")]
+
+    Student -->|"Credentials, Profile, Assessment Answers,\nRoadmap Toggles, Goals, Feedback"| P0
+    P0 -->|"Recommendations, Skill Gaps, Roadmap,\nComparisons, PDF Guidance Report"| Student
+    Admin -->|"Analytics Queries, Date Filters,\nUser/Model Management Commands"| P0
+    P0 -->|"System Analytics, Student Lists,\nModel Metrics, Activity History"| Admin
+    P0 <-->|"Read/Write Records"| DB
+    P0 <-->|"Load Artifact / Inference / Retrain"| Model

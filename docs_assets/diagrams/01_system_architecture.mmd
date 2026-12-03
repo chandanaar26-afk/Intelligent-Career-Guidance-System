@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Client["Presentation Tier (React 19 + Vite 8 + Bootstrap 5)"]
+        Pub["Public Pages\n(Landing, Login, Register, Education Explorer)"]
+        Stu["Student Portal (ProtectedRoute)\n(Dashboard, Profile, Assessment, Recommendations,\nComparison, Skill Gap, Roadmap)"]
+        Adm["Admin Console (AdminRoute)\n(Analytics Dashboard, Users, Careers,\nQuestions, ML Models, Feedback)"]
+    end
+
+    subgraph API["Application Tier (Python Flask REST API + CORS)"]
+        Auth["Auth & RBAC Middleware\n(PyJWT HS256 + Werkzeug Hash\n@token_required / @admin_required)"]
+        StuAPI["Student & Guidance Routes\n(/api/students, /api/assessments,\n/api/recommendations, /api/skill-gap,\n/api/career-roadmap, /api/careers/compare)"]
+        AdmAPI["Admin & Analytics Routes\n(/api/admin/overview, /api/admin/analytics,\n/api/admin/students/by-date, /api/admin/users,\n/api/admin/models, /api/admin/models/activity-history)"]
+        PDF["PDF Generator\n(ReportLab: /api/reports/career-guidance-pdf)"]
+    end
+
+    subgraph Engine["Intelligence & Knowledge Tier (Python)"]
+        Bank["Assessment Bank\n(25 Questions -> 22-Feature Vector)"]
+        ML["Scikit-Learn Pipeline\n(StandardScaler + RandomForestClassifier\n150 Trees, 22 Features, 20 Classes)"]
+        Rec["Recommendation, 4-Tier Skill Gap\n& 5-Stage Roadmap Engine\n(ALL_PATHWAYS_DICT: 20 Pathways)"]
+    end
+
+    subgraph Data["Data & Artifact Tier"]
+        DB[("MySQL Database\ncareer_guidance\n(10 Tables)")]
+        Art[("Model Artifacts\nbackend/models/\ncareer_ml_model.joblib")]
+    end
+
+    Pub --> Auth
+    Stu -->|"Bearer JWT"| Auth
+    Adm -->|"Bearer JWT (Admin)"| Auth
+    Auth --> StuAPI
+    Auth --> AdmAPI
+    StuAPI --> Bank
+    Bank --> ML
+    ML --> Rec
+    StuAPI --> PDF
+    PDF --> Rec
+    ML <--> Art
+    StuAPI <-->|"Parameterized SQL"| DB
+    AdmAPI <-->|"Parameterized SQL"| DB
+    AdmAPI --> ML

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <g stroke="#38bdf8" stroke-opacity="0.1" stroke-width="1">
+    <line x1="0" y1="100" x2="960" y2="100"/><line x1="0" y1="200" x2="960" y2="200"/><line x1="0" y1="300" x2="960" y2="300"/><line x1="0" y1="400" x2="960" y2="400"/><line x1="0" y1="500" x2="960" y2="500"/>
+    <line x1="160" y1="0" x2="160" y2="600"/><line x1="320" y1="0" x2="320" y2="600"/><line x1="480" y1="0" x2="480" y2="600"/><line x1="640" y1="0" x2="640" y2="600"/><line x1="800" y1="0" x2="800" y2="600"/>
+  </g>
+  <circle cx="480" cy="300" r="230" fill="none" stroke="#2dd4bf" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="480" cy="300" r="170" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 8"/>
+  <path d="M480 110 L620 165 V305 C620 400 555 462 480 495 C405 462 340 400 340 305 V165 Z" fill="#0f172a" stroke="url(#sh)" stroke-width="8"/>
+  <path d="M480 140 L592 184 V302 C592 380 540 432 480 460 C420 432 368 380 368 302 V184 Z" fill="url(#sh)" opacity="0.18"/>
+  <rect x="426" y="285" width="108" height="92" rx="14" fill="#38bdf8"/>
+  <path d="M448 285 V250 C448 228 462 214 480 214 C498 214 512 228 512 250 V285" fill="none" stroke="#e0f2fe" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="480" cy="324" r="12" fill="#0f172a"/>
+  <rect x="475" y="330" width="10" height="24" rx="4" fill="#0f172a"/>
+  <g transform="translate(80,190)">
+    <rect width="200" height="135" rx="12" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+    <rect x="18" y="22" width="110" height="10" rx="5" fill="#2dd4bf"/><rect x="18" y="46" width="164" height="8" rx="4" fill="#475569"/><rect x="18" y="66" width="140" height="8" rx="4" fill="#475569"/>
+    <rect x="18" y="92" width="72" height="22" rx="6" fill="#10b981" opacity="0.85"/>
+  </g>
+  <g transform="translate(680,270)">
+    <rect width="200" height="135" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+    <polyline points="20,98 55,62 90,78 130,38 175,54" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="130" cy="38" r="6" fill="#2dd4bf"/><circle cx="175" cy="54" r="6" fill="#818cf8"/>
+  </g>
+</svg>

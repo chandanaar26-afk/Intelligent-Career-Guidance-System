@@ -1,0 +1,28 @@
+flowchart LR
+    Student(["Student / Candidate"])
+
+    subgraph ICGS_Student["ICGS Student Portal"]
+        UC1["Register & Login (JWT)"]
+        UC2["Manage Student Profile"]
+        UC3["Explore After 10th / 12th Streams"]
+        UC4["Complete 25-Question Assessment\n(Skip & Review Unanswered)"]
+        UC5["View Top 3 AI Recommendations"]
+        UC6["Compare Up to 3 Careers"]
+        UC7["Analyze Skill Gaps\n(Dropdown Across Career Pathways)"]
+        UC8["Track 5-Stage Career Roadmap"]
+        UC9["Save Career Goals"]
+        UC10["Download PDF Guidance Report"]
+        UC11["Submit Recommendation Feedback"]
+    end
+
+    Student --> UC1
+    Student --> UC2
+    Student --> UC3
+    Student --> UC4
+    Student --> UC5
+    Student --> UC6
+    Student --> UC7
+    Student --> UC8
+    Student --> UC9
+    Student --> UC10
+    Student --> UC11

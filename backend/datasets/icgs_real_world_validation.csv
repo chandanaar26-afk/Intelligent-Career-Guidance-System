@@ -1,0 +1,6 @@
+aptitude_logical,aptitude_numerical,aptitude_pattern,aptitude_problem_solving,aptitude_verbal,aptitude_data,aptitude_analytical,interest_tech,interest_data,interest_business,interest_design,interest_healthcare,interest_law,interest_vocational,pref_practical,pref_teamwork,pref_leadership,academic_score,is_10th,target_pathway
+100.0,80.0,80.0,100.0,80.0,80.0,80.0,100.0,60.0,40.0,40.0,20.0,20.0,60.0,80.0,80.0,60.0,80.0,0,cs-software-engineering
+80.0,80.0,80.0,80.0,100.0,80.0,80.0,40.0,40.0,100.0,40.0,20.0,60.0,20.0,60.0,80.0,80.0,76.0,0,commerce-management
+80.0,60.0,60.0,60.0,80.0,60.0,60.0,20.0,20.0,40.0,20.0,100.0,20.0,40.0,80.0,80.0,60.0,84.0,0,healthcare-allied-sciences
+80.0,60.0,80.0,80.0,60.0,60.0,80.0,40.0,40.0,20.0,40.0,20.0,20.0,100.0,100.0,60.0,40.0,70.0,1,iti-vocational
+

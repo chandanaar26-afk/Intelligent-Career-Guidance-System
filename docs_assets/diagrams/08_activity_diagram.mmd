@@ -1,0 +1,26 @@
+flowchart TD
+    Start(["Start: Visit Landing Page"]) --> Auth{"Authenticated?"}
+    Auth -->|"No"| Login["Register or Sign In"]
+    Login --> AuthOK{"Valid Credentials?"}
+    AuthOK -->|"No"| Login
+    AuthOK -->|"Yes"| RoleCheck{"Role == Admin?"}
+    Auth -->|"Yes"| RoleCheck
+    RoleCheck -->|"Yes"| AdminDash["Open Admin Console\n(/admin)"]
+    RoleCheck -->|"No"| StuDash["Open Student Dashboard\n(/dashboard)"]
+
+    StuDash --> Prof["Update Profile\n(Education, Skills, Interests)"]
+    Prof --> Assess["Start 25-Question Assessment"]
+    Assess --> QLoop{"Answer or Skip?"}
+    QLoop -->|"Answer"| MarkGreen["Mark Green in Matrix"]
+    QLoop -->|"Skip"| MarkRed["Mark Red in Matrix"]
+    MarkGreen --> MoreQ{"More Questions?"}
+    MarkRed --> MoreQ
+    MoreQ -->|"Yes"| QLoop
+    MoreQ -->|"No"| Unans{"Unanswered > 0?"}
+    Unans -->|"Yes: Review"| QLoop
+    Unans -->|"No / Confirm Submit"| Submit["POST /api/assessments"]
+    Submit --> ML["Random Forest Inference\n(22 Features -> 20 Classes)"]
+    ML --> Recs["View Top 3 Recommendations\n& Download PDF"]
+    Recs --> Gap["Select Career in Skill Gap Dropdown\n& Review Evidence"]
+    Gap --> Road["Toggle 5-Stage Roadmap Progress\n(Persisted in MySQL)"]
+    Road --> End(["End"])

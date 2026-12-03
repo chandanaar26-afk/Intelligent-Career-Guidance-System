@@ -1,0 +1,141 @@
+erDiagram
+    STUDENTS {
+        int student_id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        varchar role
+        varchar status
+        varchar user_category
+        timestamp created_at
+    }
+
+    STUDENT_PROFILES {
+        int profile_id PK
+        int student_id FK
+        varchar phone
+        date date_of_birth
+        varchar education
+        varchar user_category
+        varchar current_occupation
+        decimal experience_years
+        varchar degree_major
+        varchar institution_or_company
+        text skills
+        text interests
+        decimal academic_performance
+        text career_preferences
+        text certifications
+        varchar preferred_work_environment
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ASSESSMENTS {
+        int assessment_id PK
+        int student_id FK
+        varchar pathway
+        varchar user_category
+        tinyint is_adaptive
+        text subjects
+        text interests
+        text strengths
+        varchar problem_solving
+        varchar technology_interest
+        varchar work_style
+        text skills
+        text career_goal
+        varchar learning_style
+        text future_goal
+        longtext ml_recommendation_json
+        timestamp created_at
+    }
+
+    USER_ROADMAP_PROGRESS {
+        int progress_id PK
+        int student_id FK
+        varchar career_id
+        int stage_number
+        int task_index
+        tinyint is_completed
+        date target_date
+        text notes
+        timestamp updated_at
+    }
+
+    SAVED_CAREER_GOALS {
+        int goal_id PK
+        int student_id FK
+        varchar career_id
+        varchar career_title
+        varchar category
+        int match_percentage
+        text notes
+        timestamp saved_at
+    }
+
+    USER_FEEDBACK {
+        int feedback_id PK
+        int student_id FK
+        varchar career_id
+        int rating
+        int helpfulness_rating
+        text feedback_text
+        timestamp submitted_at
+    }
+
+    MODEL_VERSIONS {
+        int version_id PK
+        varchar version_tag UK
+        varchar model_type
+        varchar dataset_source
+        int training_samples
+        decimal train_accuracy
+        decimal val_accuracy
+        decimal macro_f1
+        longtext metrics_json
+        varchar file_path
+        tinyint is_active
+        int created_by
+        timestamp created_at
+    }
+
+    ADMIN_AUDIT_LOGS {
+        int log_id PK
+        int admin_id
+        varchar admin_email
+        varchar action
+        varchar target_type
+        varchar target_id
+        text details
+        timestamp created_at
+    }
+
+    CAREER_KNOWLEDGE_BASE {
+        varchar career_id PK
+        varchar title
+        varchar category
+        varchar target_user_group
+        text core_skills
+        text roadmap_stages
+        tinyint is_active
+    }
+
+    ASSESSMENT_QUESTIONS {
+        varchar question_id PK
+        text question_text
+        varchar category_id
+        varchar target_user_group
+        varchar question_type
+        varchar dimension
+        longtext options_json
+        tinyint is_active
+    }
+
+    STUDENTS ||--o| STUDENT_PROFILES : "has profile"
+    STUDENTS ||--o{ ASSESSMENTS : "submits"
+    STUDENTS ||--o{ USER_ROADMAP_PROGRESS : "tracks progress"
+    STUDENTS ||--o{ SAVED_CAREER_GOALS : "bookmarks"
+    STUDENTS ||--o{ USER_FEEDBACK : "provides"
+    STUDENTS ||--o{ ADMIN_AUDIT_LOGS : "performs (admin_id)"
+    STUDENTS ||--o{ MODEL_VERSIONS : "creates (created_by)"

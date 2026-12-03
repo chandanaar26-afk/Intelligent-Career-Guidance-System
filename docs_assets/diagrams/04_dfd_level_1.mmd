@@ -1,0 +1,40 @@
+flowchart TB
+    Student["Student"]
+    Admin["Administrator"]
+
+    P1(("1.0\nAuthentication &\nProfile Mgmt"))
+    P2(("2.0\nAdaptive\nAssessment"))
+    P3(("3.0\nML Inference &\nRecommendation"))
+    P4(("4.0\nSkill Gap &\n5-Stage Roadmap"))
+    P5(("5.0\nPDF Report &\nCareer Compare"))
+    P6(("6.0\nAdmin Analytics\n& Model Mgmt"))
+
+    D1[("D1: students &\nstudent_profiles")]
+    D2[("D2: assessments")]
+    D3[("D3: user_roadmap_progress &\nsaved_career_goals")]
+    D4[("D4: model_versions &\nadmin_audit_logs")]
+    D5[("D5: career_ml_model.joblib\n& Knowledge Base")]
+
+    Student -->|"Register / Login / Profile"| P1
+    P1 <--> D1
+    Student -->|"25 Assessment Answers"| P2
+    P2 -->|"Saved Responses"| D2
+    P2 -->|"22-Feature Vector"| P3
+    D1 --> P3
+    D5 <--> P3
+    P3 -->|"Ranked Top Pathways"| Student
+    P3 -->|"Selected Pathway"| P4
+    D2 --> P4
+    D3 <--> P4
+    P4 -->|"Skill Gaps & Roadmap"| Student
+    Student -->|"Export PDF / Compare"| P5
+    D1 --> P5
+    D2 --> P5
+    P5 -->|"PDF / Comparison Table"| Student
+
+    Admin -->|"Dashboard / Date Queries / Model Actions"| P6
+    D1 --> P6
+    D2 --> P6
+    D4 <--> P6
+    D5 <--> P6
+    P6 -->|"Charts, Student Lists, Metrics, Logs"| Admin

@@ -1,0 +1,24 @@
+flowchart LR
+    Admin(["System Administrator"])
+
+    subgraph ICGS_Admin["ICGS Admin Console (JWT + Admin Role)"]
+        AC1["View Pie-Chart Analytics\n(Registration, Pathways, Assessments, Categories)"]
+        AC2["Search Students by Registration Date"]
+        AC3["Manage User Accounts\n(Search, Filter, Toggle Status, Change Role)"]
+        AC4["View 20-Pathway Career Knowledge Base"]
+        AC5["Inspect 25-Question Assessment Bank"]
+        AC6["Monitor ML Model Overview & Metrics\n(Accuracy, Precision, Recall, F1)"]
+        AC7["Query Date-Based Model Activity History"]
+        AC8["Trigger Model Retraining & Version Activation\n(Backend API)"]
+        AC9["Review Student Feedback & Ratings"]
+    end
+
+    Admin --> AC1
+    Admin --> AC2
+    Admin --> AC3
+    Admin --> AC4
+    Admin --> AC5
+    Admin --> AC6
+    Admin --> AC7
+    Admin --> AC8
+    Admin --> AC9

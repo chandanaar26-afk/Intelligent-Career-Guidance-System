@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor Student
+    participant React as React Frontend
+    participant Flask as Flask REST API
+    participant Bank as assessment_bank.py
+    participant ML as ml_engine.py (RandomForest)
+    participant Rec as recommendation_engine.py
+    participant MySQL as MySQL (career_guidance)
+
+    Student->>React: Open /assessment & answer 25 questions
+    React->>Flask: POST /api/assessments (Bearer JWT + answers JSON)
+    Flask->>MySQL: INSERT INTO assessments
+    MySQL-->>Flask: assessment_id
+    Flask-->>React: 201 Created
+
+    React->>Flask: GET /api/recommendations/:studentId (Bearer JWT)
+    Flask->>MySQL: SELECT profile & latest assessment
+    MySQL-->>Flask: student_profile, answers
+    Flask->>Rec: generate_recommendations(profile, assessment)
+    Rec->>Bank: calculate_assessment_vector(answers)
+    Bank-->>Rec: 22-feature vector
+    Rec->>ML: predict_pathways_ml(vector, stage, user_cat)
+    ML-->>Rec: 20 pathway probabilities + top drivers
+    Rec-->>Flask: top_recommendation + other_options
+    Flask-->>React: 200 OK (Recommendations JSON)
+
+    Student->>React: Select career in /skill-gap dropdown
+    React->>Flask: GET /api/skill-gap/:studentId?career_id=...
+    Flask->>Rec: analyze_skill_gap(profile, assessment, career_id, student_id)
+    Rec->>MySQL: SELECT completed stages FROM user_roadmap_progress
+    MySQL-->>Rec: completed_stages
+    Rec-->>Flask: 4-tier evidence skill gap + 17/20 pathways list
+    Flask-->>React: 200 OK (Skill Gap JSON)
+
+    Student->>React: Toggle stage complete on /career-roadmap
+    React->>Flask: POST /api/career-roadmap/progress
+    Flask->>MySQL: INSERT ... ON DUPLICATE KEY UPDATE user_roadmap_progress
+    MySQL-->>Flask: Committed
+    Flask-->>React: 200 OK

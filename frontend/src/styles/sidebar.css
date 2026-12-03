@@ -1,0 +1,121 @@
+/* Sidebar styling – high-contrast dark navy navigation for Student Dashboard */
+.dashboard-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #172554 50%, #1e1b4b 100%) !important;
+  width: 380px !important;
+  min-width: 380px !important;
+  max-width: 380px !important;
+  flex: 0 0 380px !important;
+  flex-shrink: 0 !important;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  color: #f8fafc !important;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  z-index: 1020;
+  overflow-y: auto;
+}
+
+.dashboard-sidebar.open {
+  transform: translateX(0);
+}
+
+.dashboard-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+}
+
+/* Override Bootstrap's dark .text-muted / .text-secondary inside the dark sidebar */
+.dashboard-sidebar .text-muted,
+.dashboard-sidebar .text-secondary,
+.dashboard-sidebar .brand-subtitle,
+.dashboard-sidebar .user-category-badge,
+.dashboard-sidebar .status-label {
+  color: #cbd5e1 !important;
+}
+
+.dashboard-sidebar .sidebar-section-heading {
+  color: #94a3b8 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+.dashboard-sidebar .brand-title,
+.dashboard-sidebar .user-name {
+  color: #ffffff !important;
+}
+
+.dashboard-sidebar .sidebar-brand {
+  text-decoration: none;
+  color: #ffffff !important;
+}
+
+.dashboard-sidebar .sidebar-nav-link {
+  font-size: 0.975rem !important;
+  padding: 0.85rem 1.25rem !important;
+  border-radius: 12px;
+  gap: 1rem;
+  min-height: 48px;
+  color: #e2e8f0 !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.dashboard-sidebar .sidebar-nav-link .sidebar-label,
+.dashboard-sidebar .sidebar-nav-link .sidebar-icon {
+  color: inherit !important;
+}
+
+.dashboard-sidebar .sidebar-nav-link:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.dashboard-sidebar .sidebar-nav-link.active {
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.dashboard-sidebar .sidebar-logout-btn {
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dashboard-sidebar .sidebar-logout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.user-avatar-circle {
+  width: 48px !important;
+  height: 48px !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 991.98px) {
+  .dashboard-sidebar {
+    width: 340px !important;
+    min-width: 280px !important;
+    max-width: 85vw !important;
+    transform: translateX(-100%);
+    box-shadow: none;
+    z-index: 1050;
+  }
+
+  .dashboard-sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 32px rgba(15, 23, 42, 0.35);
+  }
+}

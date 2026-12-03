@@ -1,0 +1,8 @@
+aptitude_logical,aptitude_numerical,aptitude_pattern,aptitude_problem_solving,aptitude_verbal,aptitude_data,aptitude_analytical,interest_tech,interest_data,interest_business,interest_design,interest_healthcare,interest_law,interest_vocational,pref_practical,pref_teamwork,pref_leadership,academic_score,is_10th,target_pathway
+100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,80.0,40.0,40.0,20.0,20.0,60.0,80.0,60.0,60.0,85.0,0,cs-software-engineering
+100.0,100.0,100.0,80.0,80.0,100.0,100.0,80.0,100.0,40.0,40.0,20.0,20.0,40.0,60.0,60.0,60.0,88.0,0,data-science-ai
+80.0,100.0,80.0,80.0,80.0,80.0,80.0,40.0,60.0,100.0,40.0,20.0,40.0,20.0,60.0,80.0,80.0,82.0,0,commerce-management
+80.0,60.0,100.0,80.0,80.0,60.0,80.0,60.0,40.0,40.0,100.0,20.0,20.0,60.0,80.0,80.0,60.0,78.0,0,digital-design-uiux
+80.0,60.0,60.0,80.0,100.0,60.0,80.0,20.0,20.0,60.0,40.0,40.0,100.0,20.0,60.0,60.0,80.0,80.0,0,law-legal-studies
+100.0,100.0,80.0,80.0,80.0,80.0,80.0,80.0,40.0,40.0,40.0,60.0,20.0,40.0,60.0,60.0,40.0,86.0,1,puc-science
+

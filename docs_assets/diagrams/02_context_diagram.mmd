@@ -1,0 +1,14 @@
+flowchart LR
+    Visitor["Unauthenticated Visitor"]
+    Student["Registered Student / Candidate"]
+    Admin["System Administrator"]
+    ICGS(("Intelligent Career\nGuidance System\n(ICGS)"))
+
+    Visitor -->|"Registration Details,\nLogin Credentials"| ICGS
+    ICGS -->|"JWT Session Token,\nPublic Career Info"| Visitor
+
+    Student -->|"Profile Data, 25 Assessment Answers,\nRoadmap Progress, Career Goals, Feedback"| ICGS
+    ICGS -->|"Top 3 AI Recommendations, Skill Gap Analysis,\n5-Stage Roadmap, Career Comparison, PDF Report"| Student
+
+    Admin -->|"User Role/Status Updates, Date Filters,\nModel Retrain & Activation Requests"| ICGS
+    ICGS -->|"Pie-Chart Analytics, Date-Filtered Registrations,\nML Evaluation Metrics, Audit & Activity Logs"| Admin

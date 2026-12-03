@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.55"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect x="90" y="80" width="780" height="440" rx="22" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <circle cx="126" cy="112" r="7" fill="#ef4444"/><circle cx="150" cy="112" r="7" fill="#f59e0b"/><circle cx="174" cy="112" r="7" fill="#22c55e"/>
+  <g transform="translate(135,270)">
+    <rect x="0" y="110" width="42" height="90" rx="8" fill="#38bdf8" opacity="0.8"/>
+    <rect x="62" y="75" width="42" height="125" rx="8" fill="#38bdf8" opacity="0.9"/>
+    <rect x="124" y="95" width="42" height="105" rx="8" fill="#60a5fa"/>
+    <rect x="186" y="45" width="42" height="155" rx="8" fill="#34d399"/>
+    <rect x="248" y="15" width="42" height="185" rx="8" fill="#10b981"/>
+  </g>
+  <path d="M140 380 L230 330 L320 350 L410 270 L520 230 L640 185 L790 140 L790 470 L140 470 Z" fill="url(#area)"/>
+  <polyline points="140,380 230,330 320,350 410,270 520,230 640,185 790,140" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="410" cy="270" r="8" fill="#ffffff" stroke="#10b981" stroke-width="4"/>
+  <circle cx="640" cy="185" r="8" fill="#ffffff" stroke="#10b981" stroke-width="4"/>
+  <circle cx="790" cy="140" r="10" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
+  <g transform="translate(560,255)">
+    <rect width="265" height="215" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <circle cx="95" cy="108" r="58" fill="none" stroke="#38bdf8" stroke-width="22" stroke-dasharray="160 365"/>
+    <circle cx="95" cy="108" r="58" fill="none" stroke="#10b981" stroke-width="22" stroke-dasharray="120 365" stroke-dashoffset="-160"/>
+    <circle cx="95" cy="108" r="58" fill="none" stroke="#fbbf24" stroke-width="22" stroke-dasharray="85 365" stroke-dashoffset="-280"/>
+    <rect x="176" y="68" width="64" height="12" rx="6" fill="#38bdf8"/>
+    <rect x="176" y="100" width="54" height="12" rx="6" fill="#10b981"/>
+    <rect x="176" y="132" width="44" height="12" rx="6" fill="#fbbf24"/>
+  </g>
+</svg>
